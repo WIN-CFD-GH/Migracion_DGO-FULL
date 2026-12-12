@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --win-orange: #FF5A0A;
+  --win-yellow: #FFC200;
+  --win-ink: #0F0008;
+  --win-white: #FFFFFF;
+  --win-cream: #FFF8E1;
+  --win-gray: #F8F8F8;
+}
+
+* { box-sizing: border-box; }
+html { background: #F8F8F8; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--win-ink); background: #F8F8F8; }
+button { font: inherit; }
+a { color: inherit; }
+
+.top-rule { height: 5px; background: var(--win-orange); }
+.brand-logo { height: 48px; width: auto; display: block; object-fit: contain; }
+.footer-logo { height: 34px; width: auto; display: block; object-fit: contain; }
+
+.infographic-img {
+  width: 100%;
+  max-width: 794px;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(15, 0, 8, .13);
+  background: #fff;
+}
+
+.section-button {
+  text-align: left;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #eadfd8;
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.section-button:hover, .section-button:focus-visible { background: var(--win-cream); outline: 2px solid var(--win-yellow); outline-offset: 2px; }
+.section-button.active { color: var(--win-orange); }
+.section-button.active .section-num { background: var(--win-orange); color: #fff; }
+.section-num {
+  min-width: 34px; height: 34px; border-radius: 50%;
+  background: #FFF0E7; color: var(--win-orange);
+  display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto;
+}
+.faq-button {
+  width: 100%; text-align: left; background: #fff; border: 0; border-bottom: 1px solid #eee;
+  padding: 17px 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 14px; align-items: center;
+}
+.faq-button:hover, .faq-button:focus-visible { color: var(--win-orange); }
+.faq-button.open { color: var(--win-orange); }
+.modal-panel { background: #fff; border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.34); }
+.script-box { background: #FFF8E1; border-left: 4px solid var(--win-yellow); border-radius: 8px; padding: 14px 15px; }
+.condition-card { background: #F8F8F8; border-radius: 12px; padding: 14px; }
+.avoid-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.avoid-table th { text-align: left; padding: 10px; background: #0F0008; color: #fff; }
+.avoid-table td { padding: 11px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+.avoid-table tr:last-child td { border-bottom: 0; }
