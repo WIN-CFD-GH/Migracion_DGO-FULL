@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía Interactiva · Protocolo Migración DGO Básico a DGO Full | WIN</title>
+  <style>
+    :root {
+      --win-orange: #FF5A0A;
+      --win-orange-dark: #D94800;
+      --win-yellow: #FFC200;
+      --win-ink: #0F0008;
+      --win-muted: #5C5053;
+      --win-white: #FFFFFF;
+      --win-cream: #FFF8E1;
+      --win-orange-soft: #FFF0E7;
+      --win-bg: #F4F2F0;
+      --border: #E7DFDA;
+      --shadow-lg: 0 22px 60px rgba(15, 0, 8, 0.28);
+      --shadow-sm: 0 8px 26px rgba(15, 0, 8, 0.11);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--win-bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--win-ink);
+      background: var(--win-bg);
+      line-height: 1.5;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Top bar */
+    .top-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--win-orange), var(--win-yellow));
+    }
+
+    .site-header {
+      background: var(--win-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 12px rgba(15, 0, 8, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--win-orange);
+    }
+
+    .brand-title {
+      margin: 1px 0 0;
+      font-size: clamp(15px, 2.2vw, 19px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--win-white);
+      color: var(--win-ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .chip-btn:hover,
+    .chip-btn:focus-visible {
+      border-color: var(--win-orange);
+      background: var(--win-orange-soft);
+      color: var(--win-orange-dark);
+      outline: none;
+    }
+
+    .chip-btn.primary {
+      background: var(--win-orange);
+      border-color: var(--win-orange);
+      color: var(--win-white);
+    }
+
+    .chip-btn.primary:hover,
+    .chip-btn.primary:focus-visible {
+      background: var(--win-orange-dark);
+      border-color: var(--win-orange-dark);
+      color: var(--win-white);
+    }
+
+    /* Main layout */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .intro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .intro-hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--win-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--win-orange);
+      box-shadow: 0 0 0 0 rgba(255, 90, 10, 0.55);
+      animation: pulse 2s infinite;
+      flex: 0 0 auto;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 90, 10, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 90, 10, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 90, 10, 0); }
+    }
+
+    /* Infographic interactive stage */
+    .stage-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .infographic-stage {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(15, 0, 8, 0.06);
+      user-select: none;
+    }
+
+    .infographic-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Hotspot buttons overlaid directly on each subtitle/section of the unmodified image */
+    .hotspot {
+      position: absolute;
+      appearance: none;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
+      z-index: 4;
+    }
+
+    .hotspot:focus-visible {
+      outline: 3px solid var(--win-ink);
+      outline-offset: 2px;
+      border-color: var(--win-yellow);
+      background: rgba(255, 194, 0, 0.2);
+      z-index: 12;
+    }
+
+    /* Show subtle guides when active (default on, can be toggled off) */
+    .infographic-stage.show-guides .hotspot {
+      border: 2px dashed rgba(255, 90, 10, 0.55);
+      background: rgba(255, 90, 10, 0.045);
+    }
+
+    .infographic-stage.show-guides .hotspot.theme-yellow {
+      border-color: rgba(217, 154, 0, 0.72);
+      background: rgba(255, 194, 0, 0.07);
+    }
+
+    .infographic-stage.show-guides .hotspot.theme-dark {
+      border-color: rgba(255, 194, 0, 0.75);
+      background: rgba(15, 0, 8, 0.06);
+    }
+
+    .infographic-stage.show-guides .hotspot.sub-card {
+      border-width: 1.5px;
+      border-style: dotted;
+      border-color: rgba(255, 255, 255, 0.75);
+      background: transparent;
+    }
+
+    .infographic-stage.show-guides .hotspot.sub-card.obj-card {
+      border-color: rgba(255, 90, 10, 0.45);
+    }
+
+    /* Hover state */
+    .hotspot:hover {
+      border: 2px solid var(--win-orange) !important;
+      background: rgba(255, 90, 10, 0.13) !important;
+      box-shadow: 0 6px 20px rgba(255, 90, 10, 0.22);
+      z-index: 15;
+    }
+
+    .hotspot.theme-yellow:hover {
+      border-color: #C98A00 !important;
+      background: rgba(255, 194, 0, 0.22) !important;
+      box-shadow: 0 6px 20px rgba(255, 194, 0, 0.3);
+    }
+
+    .hotspot.theme-dark:hover {
+      border-color: var(--win-yellow) !important;
+      background: rgba(255, 194, 0, 0.16) !important;
+    }
+
+    .hotspot.sub-card:hover {
+      border: 2px solid var(--win-yellow) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    .hotspot.sub-card.obj-card:hover {
+      border-color: var(--win-orange) !important;
+      background: rgba(255, 90, 10, 0.1) !important;
+    }
+
+    /* Small interactive badge on each main subtitle */
+    .hotspot-badge {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 0, 8, 0.86);
+      color: var(--win-white);
+      font-size: clamp(9px, 1.3vw, 11px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 8, 0.28);
+    }
+
+    .hotspot-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--win-yellow);
+    }
+
+    .infographic-stage.show-guides .hotspot-badge.always-visible {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+
+    .hotspot:hover .hotspot-badge,
+    .hotspot:focus-visible .hotspot-badge {
+      opacity: 1 !important;
+      transform: translateY(0);
+      background: var(--win-orange);
+    }
+
+    .hotspot.badge-top-outside .hotspot-badge {
+      top: -11px;
+      right: 8px;
+    }
+
+    .hotspot.badge-center-bottom .hotspot-badge {
+      top: auto;
+      bottom: 5px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+
+    .hotspot.badge-center-bottom:hover .hotspot-badge,
+    .hotspot.badge-center-bottom:focus-visible .hotspot-badge {
+      transform: translateX(-50%);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Quick navigation strip below infographic */
+    .quick-nav {
+      max-width: 820px;
+      margin: 22px auto 0;
+      background: var(--win-white);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 0, 8, 0.04);
+    }
+
+    .quick-nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-nav-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .quick-nav-head span {
+      font-size: 12px;
+      color: var(--win-muted);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .quick-btn {
+      appearance: none;
+      text-align: left;
+      background: #FAF8F6;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .quick-btn:hover,
+    .quick-btn:focus-visible {
+      background: var(--win-cream);
+      border-color: var(--win-yellow);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .quick-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--win-orange-soft);
+      color: var(--win-orange);
+      font-weight: 900;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .quick-label {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 820px;
+      margin: 22px auto 0;
+      padding: 12px 4px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--win-muted);
+    }
+
+    .site-footer img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    /* Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 0, 8, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      background: var(--win-white);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .modal-top-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--win-orange), var(--win-yellow));
+      flex: 0 0 auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid #EFEAE6;
+      flex: 0 0 auto;
+    }
+
+    .modal-kicker {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--win-orange);
+    }
+
+    .modal-title {
+      margin: 4px 0 0;
+      font-size: clamp(20px, 3vw, 27px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--win-muted);
+    }
+
+    .modal-close {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #F8F6F4;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      background: var(--win-orange);
+      border-color: var(--win-orange);
+      color: var(--win-white);
+      outline: none;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      font-size: 14.5px;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid #EFEAE6;
+      background: #FAF8F6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+    }
+
+    .modal-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Protocol content components inside modal */
+    .lead-box {
+      background: #F6F3F1;
+      border-left: 4px solid var(--win-ink);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .important-box {
+      background: var(--win-orange-soft);
+      border-left: 4px solid var(--win-orange);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .important-box strong {
+      color: var(--win-orange-dark);
+    }
+
+    .highlight-banner {
+      background: var(--win-cream);
+      border: 2px solid var(--win-yellow);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .dark-banner {
+      background: var(--win-ink);
+      color: var(--win-white);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .dark-banner .price-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--win-yellow);
+      color: var(--win-ink);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .cond-card {
+      background: #FAF8F6;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--win-yellow);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cond-card .num {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--win-yellow);
+      color: var(--win-ink);
+      font-weight: 900;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+
+    .cond-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+    }
+
+    .cond-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--win-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    table.proto-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    table.proto-table th {
+      background: var(--win-orange);
+      color: var(--win-white);
+      text-align: left;
+      padding: 11px 13px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+
+    table.proto-table td {
+      padding: 12px 13px;
+      border-top: 1px solid #EFEAE6;
+      vertical-align: top;
+    }
+
+    table.proto-table tr.row-highlight td {
+      background: var(--win-cream);
+      box-shadow: inset 4px 0 0 var(--win-orange);
+    }
+
+    table.proto-table tr.row-highlight td:not(:first-child) {
+      box-shadow: none;
+    }
+
+    .situation-label {
+      font-weight: 900;
+      color: var(--win-ink);
+      white-space: nowrap;
+    }
+
+    .speech-cell {
+      background: #FCF9F4;
+      border-radius: 8px;
+      padding: 9px 11px;
+      border-left: 3px solid var(--win-yellow);
+    }
+
+    .avoid-text {
+      color: #A62B00;
+      font-weight: 700;
+    }
+
+    .better-text {
+      color: #165B33;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      appearance: none;
+      margin-top: 7px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #E3D7C5;
+      background: var(--win-white);
+      color: var(--win-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      border-color: var(--win-orange);
+      background: var(--win-orange-soft);
+      color: var(--win-orange-dark);
+      outline: none;
+    }
+
+    .copy-btn.copied {
+      background: #165B33;
+      border-color: #165B33;
+      color: #FFFFFF;
+    }
+
+    .section-heading {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--win-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--win-orange);
+      flex: 0 0 auto;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .faq-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: #FAF8F6;
+    }
+
+    .faq-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--win-ink);
+    }
+
+    .faq-card p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .meta-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--win-orange-soft);
+      color: var(--win-orange-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 640px) {
+      .modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+      }
+      .modal-dialog {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+      .modal-header {
+        padding: 16px 16px 12px;
+      }
+      .modal-body {
+        padding: 16px;
+      }
+      .modal-footer {
+        padding: 12px 16px;
+      }
+      .hotspot-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="assets/d82196717e46d517-win-logo.png" alt="WIN" />
+        <div class="brand-copy">
+          <p class="brand-kicker">Infografía interactiva · Uso interno</p>
+          <h1 class="brand-title">Protocolo Migración DGO Básico a DGO Full</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="chip-btn" id="toggleGuidesBtn" aria-pressed="true">
+          <span id="toggleGuidesLabel">Ocultar botones guía</span>
+        </button>
+        <button type="button" class="chip-btn primary" data-open="faq">
+          Preguntas frecuentes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-bar">
+      <p class="intro-hint">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Haz clic en cualquier subtítulo o tarjeta de la infografía para abrir la información ampliada del protocolo en un popup.
+      </p>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="infographic-stage show-guides" id="infographicStage" aria-label="Infografía interactiva de Migración DGO Básico a DGO Full">
+        <!-- Imagen original sin modificaciones -->
+        <img
+          src="assets/8a82bf2fd4dbdf4a-infograf_a_2.jpg"
+          alt="Infografía WIN: ¿Te llegó el mensaje? Migración de DGO Básico a DGO Full"
+          width="2418"
+          height="3509"
+        />
+
+        <!-- 0. Encabezado: Contexto del protocolo -->
+        <button
+          type="button"
+          class="hotspot theme-dark"
+          data-open="contexto"
+          style="left: 0.8%; top: 0.5%; width: 98.4%; height: 21.1%;"
+          aria-label="Abrir contexto general del Protocolo Migración DGO"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ver contexto</span>
+        </button>
+
+        <!-- 1. 3 Condiciones a informar -->
+        <button
+          type="button"
+          class="hotspot theme-yellow badge-top-outside"
+          data-open="condiciones"
+          style="left: 2%; top: 24.1%; width: 96%; height: 8.9%;"
+          aria-label="Abrir: 3 condiciones a informar y Principios de comunicación"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ampliar sección</span>
+        </button>
+
+        <!-- 2. Subtítulo: 5 pasos que lo definen todo -->
+        <button
+          type="button"
+          class="hotspot badge-top-outside"
+          data-open="pasos"
+          style="left: 8%; top: 34.8%; width: 84%; height: 4%;"
+          aria-label="Abrir flujo completo de los 5 pasos de la llamada"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ver flujo completo</span>
+        </button>
+
+        <!-- Tarjetas individuales de los 5 pasos -->
+        <button
+          type="button"
+          class="hotspot sub-card"
+          data-open="pasos"
+          data-highlight="apertura"
+          style="left: 3.6%; top: 39.1%; width: 17.6%; height: 12.7%;"
+          aria-label="Paso 1: Saluda y deja que el cliente cuente su duda"
+        >
+          <span class="hotspot-badge">Paso 1</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card"
+          data-open="pasos"
+          data-highlight="confirmar"
+          style="left: 22.7%; top: 39.1%; width: 17.6%; height: 12.7%;"
+          aria-label="Paso 2: Confirma que el mensaje es de WIN"
+        >
+          <span class="hotspot-badge">Paso 2</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card"
+          data-open="pasos"
+          data-highlight="esencial"
+          style="left: 41.8%; top: 39.1%; width: 17.6%; height: 12.7%;"
+          aria-label="Paso 3: Explica lo esencial"
+        >
+          <span class="hotspot-badge">Paso 3</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card"
+          data-open="pasos"
+          data-highlight="asegurar"
+          style="left: 61.1%; top: 39.1%; width: 17.6%; height: 12.7%;"
+          aria-label="Paso 4: Asegura que toda la información quedó entendida"
+        >
+          <span class="hotspot-badge">Paso 4</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card"
+          data-open="pasos"
+          data-highlight="cierre"
+          style="left: 80.5%; top: 39.1%; width: 17.7%; height: 12.7%;"
+          aria-label="Paso 5: Cierra con cordialidad y buenos deseos"
+        >
+          <span class="hotspot-badge">Paso 5</span>
+        </button>
+
+        <!-- 3. Lo esencial -->
+        <button
+          type="button"
+          class="hotspot theme-yellow badge-top-outside"
+          data-open="esencial"
+          style="left: 13.8%; top: 53.6%; width: 72.4%; height: 8.6%;"
+          aria-label="Abrir: Lo esencial en una sola respuesta"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ver speech</span>
+        </button>
+
+        <!-- 4. Subtítulo: Ante objeciones -->
+        <button
+          type="button"
+          class="hotspot badge-top-outside"
+          data-open="objeciones"
+          style="left: 3.4%; top: 64.5%; width: 52.4%; height: 3.3%;"
+          aria-label="Abrir: Manejo de objeciones completo"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ver objeciones</span>
+        </button>
+
+        <!-- Tarjetas individuales de objeciones -->
+        <button
+          type="button"
+          class="hotspot sub-card obj-card"
+          data-open="objeciones"
+          data-highlight="cobrar"
+          style="left: 4.5%; top: 68.1%; width: 16.6%; height: 14%;"
+          aria-label="Objeción: ¿Me van a cobrar más?"
+        >
+          <span class="hotspot-badge">Ver speech</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card obj-card"
+          data-open="objeciones"
+          data-highlight="prime"
+          style="left: 22%; top: 68.1%; width: 16.6%; height: 14%;"
+          aria-label="Objeción: ¿Incluye Prime Video?"
+        >
+          <span class="hotspot-badge">Ver speech</span>
+        </button>
+
+        <button
+          type="button"
+          class="hotspot sub-card obj-card"
+          data-open="objeciones"
+          data-highlight="canales"
+          style="left: 39.5%; top: 68.1%; width: 16.6%; height: 14%;"
+          aria-label="Objeción: ¿Qué canales nuevos voy a tener?"
+        >
+          <span class="hotspot-badge">Ver speech</span>
+        </button>
+
+        <!-- 5. ¡Alto! Evita decir estas frases -->
+        <button
+          type="button"
+          class="hotspot theme-dark badge-top-outside"
+          data-open="evitar"
+          style="left: 57.6%; top: 64.5%; width: 39.1%; height: 18.4%;"
+          aria-label="Abrir: Lo que no se dice"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ampliar tabla</span>
+        </button>
+
+        <!-- 6. Si quiere Prime: DGO Full + Amazon Prime -->
+        <button
+          type="button"
+          class="hotspot theme-yellow badge-top-outside"
+          data-open="prime"
+          style="left: 2%; top: 85.1%; width: 96%; height: 12.2%;"
+          aria-label="Abrir: Si el cliente quiere el plan DGO Full con Amazon Prime"
+        >
+          <span class="hotspot-badge always-visible"><span class="dot"></span>Ver flujo Prime</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Acceso rápido en lista (ideal para móvil o teclado) -->
+    <section class="quick-nav" aria-label="Acceso rápido a secciones del protocolo">
+      <div class="quick-nav-head">
+        <h2>Acceso rápido al Protocolo Migración DGO</h2>
+        <span>También puedes abrir cualquier popup desde aquí</span>
+      </div>
+      <div class="quick-grid">
+        <button type="button" class="quick-btn" data-open="contexto">
+          <span class="quick-num">i</span>
+          <span class="quick-label">Contexto de la llamada</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="condiciones">
+          <span class="quick-num">1</span>
+          <span class="quick-label">Principios y 3 condiciones</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="pasos">
+          <span class="quick-num">2</span>
+          <span class="quick-label">5 pasos: Flujo principal</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="esencial">
+          <span class="quick-num">★</span>
+          <span class="quick-label">Lo esencial en 1 respuesta</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="objeciones">
+          <span class="quick-num">3</span>
+          <span class="quick-label">Ante objeciones</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="prime">
+          <span class="quick-num">4</span>
+          <span class="quick-label">Si quiere Amazon Prime</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="evitar">
+          <span class="quick-num">5</span>
+          <span class="quick-label">¡Alto! Lo que no se dice</span>
+        </button>
+        <button type="button" class="quick-btn" data-open="faq">
+          <span class="quick-num">6</span>
+          <span class="quick-label">Preguntas frecuentes</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <img src="assets/d82196717e46d517-win-logo.png" alt="WIN" />
+      <span>Material de uso interno y exclusivo para fines formativos. · Fuente: Protocolo Migración DGO (10.12.2026)</span>
+    </footer>
+  </main>
+
+  <!-- Popup Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-top-bar"></div>
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="modalKicker"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar ventana emergente">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" class="chip-btn" id="modalPrevBtn">&larr; Anterior</button>
+          <button type="button" class="chip-btn" id="modalNextBtn">Siguiente &rarr;</button>
+        </div>
+        <button type="button" class="chip-btn primary" id="modalDoneBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sectionOrder = [
+      "contexto",
+      "condiciones",
+      "pasos",
+      "esencial",
+      "objeciones",
+      "evitar",
+      "prime",
+      "faq"
+    ];
+
+    function speechBlock(text) {
+      const escaped = text.replace(/"/g, "&quot;");
+      return `
+        <div class="speech-cell">
+          <div>${text}</div>
+          <button type="button" class="copy-btn" data-copy="${escaped}">Copiar speech</button>
+        </div>
+      `;
+    }
+
+    const sections = {
+      contexto: {
+        kicker: "Protocolo Migración DGO · Contexto",
+        title: "Migración DGO Básico a DGO Full: el cliente consulta por el mensaje",
+        subtitle: "Llamada entrante · Reactivo, tras el mail y el WhatsApp · 10.12.2026",
+        html: `
+          <div class="meta-pills">
+            <span class="meta-pill">Llamada entrante</span>
+            <span class="meta-pill">Canal reactivo</span>
+            <span class="meta-pill">Tras mail y WhatsApp</span>
+            <span class="meta-pill">Versión 10.12.2026</span>
+          </div>
+          <div class="lead-box">
+            <strong>Contexto:</strong> El cliente tiene el plan <strong>DGO Básico antiguo</strong> (+80 canales, sin Prime Video) y recibió un mail y un WhatsApp sobre la ampliación de su parrilla a la de <strong>DGO Full (+110 canales)</strong>. Llama o escribe con dudas sobre ese mensaje.
+          </div>
+          <div class="cond-grid">
+            <div class="cond-card">
+              <h4><span class="num">1</span>Mismo precio</h4>
+              <p>Se mantiene el precio actual del cliente.</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">2</span>Sin costo adicional</h4>
+              <p>La parrilla pasa de +80 a +110 canales sin costo adicional.</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">3</span>Sin Prime Video</h4>
+              <p>La ampliación no incluye Prime Video.</p>
+            </div>
+          </div>
+          <div class="important-box">
+            <strong>Nota sobre fechas en el protocolo:</strong> En el recuadro de <em>Contexto</em> del documento se indica como fecha tentativa de migración el <strong>miércoles 2 de diciembre</strong>. En el recuadro <em>IMPORTANTE</em> de la sección 2 figura el <strong>14 de diciembre</strong> como fecha tentativa. No prometas canales ni beneficios que no estén confirmados.
+          </div>
+        `
+      },
+
+      condiciones: {
+        kicker: "Sección 1 del protocolo",
+        title: "3 condiciones a informar aunque el cliente no pregunte",
+        subtitle: "1. Principios de comunicación",
+        html: `
+          <div class="cond-grid">
+            <div class="cond-card">
+              <h4><span class="num">1</span>Mismo precio</h4>
+              <p>Seguirás pagando lo mismo que pagas hoy.</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">2</span>Sin costo adicional</h4>
+              <p>La ampliación de parrilla (+80 a +110 canales) no tiene costo adicional.</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">3</span>Sin Prime Video</h4>
+              <p>Esta ampliación no incluye la membresía de Prime Video.</p>
+            </div>
+          </div>
+          <h3 class="section-heading">Principios de comunicación</h3>
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th style="width: 32%;">Principio</th>
+                  <th>Lineamiento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="situation-label">Primero la buena noticia</td>
+                  <td>Confirma que el mensaje es de WIN y que su parrilla se amplía sin costo adicional.</td>
+                </tr>
+                <tr>
+                  <td class="situation-label">Las tres condiciones, siempre</td>
+                  <td>Mismo precio, sin costo adicional y sin Prime Video. Se dicen aunque el cliente no pregunte.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="important-box">
+            <strong>Recuerda:</strong> Estas tres condiciones se informan en toda llamada de consulta sobre el mensaje, incluso si el cliente no realiza preguntas específicas sobre precio o Prime Video.
+          </div>
+        `
+      },
+
+      pasos: {
+        kicker: "Sección 2 del protocolo",
+        title: "5 pasos que lo definen todo",
+        subtitle: "Flujo principal de la llamada",
+        html: (highlight) => `
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Situación</th>
+                  <th style="width: 28%;">Qué debe hacer el asesor</th>
+                  <th>Speech sugerido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="${highlight === "apertura" ? "row-highlight" : ""}" data-row="apertura">
+                  <td class="situation-label">1. Apertura</td>
+                  <td>Saluda y deja que el cliente cuente su duda sobre el mensaje.</td>
+                  <td>${speechBlock("“Hola, [Nombre], te saluda [Nombre del asesor] de WIN. ¿En qué te puedo ayudar?”")}</td>
+                </tr>
+                <tr class="${highlight === "confirmar" ? "row-highlight" : ""}" data-row="confirmar">
+                  <td class="situation-label">2. Confirmar el mensaje</td>
+                  <td>Confirma que el mensaje es de WIN.</td>
+                  <td>${speechBlock("“Gracias por la espera, [Nombre]. Te confirmo que el mensaje que recibiste es de WIN y tu plan DGO Básico a partir de ahora contará con la parrilla de canales de DGO Full.”")}</td>
+                </tr>
+                <tr class="${highlight === "esencial" ? "row-highlight" : ""}" data-row="esencial">
+                  <td class="situation-label">3. Explicar lo esencial</td>
+                  <td>Di en una sola respuesta las tres condiciones.</td>
+                  <td>${speechBlock("“Tu plan pasa a tener la parrilla de DGO Full: de más de 80 a más de 110 canales. Sigues pagando lo mismo, sin costo adicional.”")}</td>
+                </tr>
+                <tr class="${highlight === "asegurar" ? "row-highlight" : ""}" data-row="asegurar">
+                  <td class="situation-label">4. Asegurar</td>
+                  <td>Verifica que entendió.</td>
+                  <td>${speechBlock("“¿Todo claro con la información, [Nombre]?”")}</td>
+                </tr>
+                <tr class="${highlight === "cierre" ? "row-highlight" : ""}" data-row="cierre">
+                  <td class="situation-label">5. Cierre</td>
+                  <td>Despide con la frase de la casa.</td>
+                  <td>${speechBlock("“¿Hay algo más en lo que te pueda ayudar? Gracias por seguir confiando en WIN, [Nombre]. Que tengas un excelente día.”")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="important-box">
+            <strong>IMPORTANTE:</strong> Las tres condiciones (mismo precio, sin costo adicional, sin Prime Video) se dicen siempre. El 14 de diciembre es fecha tentativa. No prometas canales ni beneficios que no estén confirmados.
+          </div>
+        `
+      },
+
+      esencial: {
+        kicker: "Mensaje central · Paso 3",
+        title: "Lo esencial",
+        subtitle: "En una sola respuesta, las 3 condiciones",
+        html: `
+          <div class="highlight-banner">
+            <p style="margin: 0 0 8px; font-weight: 900; font-size: 16px;">Speech principal en una sola respuesta:</p>
+            ${speechBlock("“Tu plan pasa a tener la parrilla de DGO Full: de más de 80 a más de 110 canales. Sigues pagando lo mismo, sin costo adicional.”")}
+          </div>
+          <div class="cond-grid">
+            <div class="cond-card">
+              <h4><span class="num">1</span>Mismo precio</h4>
+              <p>El cliente sigue pagando exactamente lo mismo que paga hoy.</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">2</span>Sin costo adicional</h4>
+              <p>No existe cobro extra por la ampliación de la parrilla (+80 a +110 canales).</p>
+            </div>
+            <div class="cond-card">
+              <h4><span class="num">3</span>Sin Prime Video</h4>
+              <p>Recuerda siempre aclarar que esta ampliación no incluye Prime Video.</p>
+            </div>
+          </div>
+          <div class="lead-box" style="margin-bottom: 0;">
+            <strong>Lineamiento del protocolo:</strong> Las tres condiciones (mismo precio, sin costo adicional y sin Prime Video) se comunican siempre, aunque el cliente no pregunte.
+          </div>
+        `
+      },
+
+      objeciones: {
+        kicker: "Sección 3 del protocolo",
+        title: "Ante objeciones",
+        subtitle: "3. Manejo de objeciones",
+        html: (highlight) => `
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">El cliente dice</th>
+                  <th style="width: 24%;">Lineamiento</th>
+                  <th>Speech sugerido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="${highlight === "cobrar" ? "row-highlight" : ""}" data-row="cobrar">
+                  <td class="situation-label" style="white-space: normal;">“¿Me van a cobrar más?”</td>
+                  <td>Responde directo: no.</td>
+                  <td>${speechBlock("“No, [Nombre]. Seguirás pagando lo mismo que pagas hoy y la ampliación no tiene costo adicional.”")}</td>
+                </tr>
+                <tr class="${highlight === "prime" ? "row-highlight" : ""}" data-row="prime">
+                  <td class="situation-label" style="white-space: normal;">“¿Incluye Prime Video?”</td>
+                  <td>Responde claro. Si muestra interés, pasa a la sección 4 (<em>Si quiere Prime</em>).</td>
+                  <td>${speechBlock("“No, [Nombre]. Esta ampliación no incluye Prime Video. Sí incluye la parrilla de DGO Full, de más de 110 canales. Si te interesa, puedo contarte sobre el plan DGO Full con Amazon Prime.”")}</td>
+                </tr>
+                <tr class="${highlight === "canales" ? "row-highlight" : ""}" data-row="canales">
+                  <td class="situation-label" style="white-space: normal;">“¿Qué canales nuevos voy a tener?”</td>
+                  <td>No enumeres de memoria. Usa solo la lista oficial.</td>
+                  <td>${speechBlock("“Tendrás acceso a la parrilla de DGO Full, [Nombre].”")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="important-box">
+            <strong>Tip operativo:</strong> Si el cliente muestra interés en Prime Video, abre la sección <button type="button" class="copy-btn" data-open="prime" style="margin: 0 2px;">4. Si quiere Amazon Prime</button> para seguir el flujo exacto con costo y plazo.
+          </div>
+        `
+      },
+
+      evitar: {
+        kicker: "Sección 5 del protocolo",
+        title: "¡Alto! Evita decir estas frases",
+        subtitle: "5. Lo que no se dice",
+        html: `
+          <div class="lead-box">
+            Usa siempre la formulación de la columna <strong>“Decir en su lugar”</strong> para evitar generar expectativas incorrectas sobre costos o Amazon Prime.
+          </div>
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th style="width: 38%;">Evitar</th>
+                  <th>Decir en su lugar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="avoid-text">“Es gratis.”</td>
+                  <td>${speechBlock("“La ampliación no tiene costo adicional y seguirás pagando lo mismo.”")}</td>
+                </tr>
+                <tr>
+                  <td class="avoid-text">“Ahora tienes todo, incluido Prime Video.”</td>
+                  <td>${speechBlock("“Tu plan tendrá la parrilla de DGO Full. Prime Video no está incluido.”")}</td>
+                </tr>
+                <tr>
+                  <td class="avoid-text">“Con la migración te damos Amazon Prime.”</td>
+                  <td>${speechBlock("“Puedes migrar al plan DGO Full con Amazon Prime, con S/ 69 adicionales a tu plan (IGV incluido), por 12 meses.”")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+
+      prime: {
+        kicker: "Sección 4 del protocolo",
+        title: "Si el cliente quiere el plan DGO Full con Amazon Prime",
+        subtitle: "Migración con costo · Nunca un regalo ni parte de la ampliación sin costo",
+        html: `
+          <div class="dark-banner">
+            <p style="margin: 0; font-size: 14.5px;">
+              Aplica cuando el cliente, después de conocer la ampliación, pregunta por Amazon Prime o muestra interés en tenerlo. La ampliación sin costo <strong>no incluye Prime Video</strong>. Para tener Amazon Prime, el cliente migra al plan <strong>DGO Full con Amazon Prime</strong>: a los beneficios de DGO Full se le añade la membresía de Amazon Prime, con un costo adicional.
+            </p>
+            <span class="price-tag">S/ 69 adicionales incl. IGV · Por 12 meses</span>
+          </div>
+          <div class="table-wrap">
+            <table class="proto-table">
+              <thead>
+                <tr>
+                  <th style="width: 21%;">Situación</th>
+                  <th style="width: 30%;">Qué debe hacer el asesor</th>
+                  <th>Speech sugerido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Reconocer el interés</td>
+                  <td>Agradece el interés y confirma que entendiste lo que busca. Aún no menciones el precio.</td>
+                  <td>${speechBlock("“Claro que sí, [Nombre], con gusto te cuento sobre Amazon Prime.”")}</td>
+                </tr>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Explicar la opción</td>
+                  <td>Deja claro que la ampliación sigue sin costo y que la opción con Amazon Prime es migrar al plan DGO Full con Amazon Prime. Nómbralo siempre así. Nunca lo presentes como regalo.</td>
+                  <td>${speechBlock("“Para que quede clarísimo, [Nombre]: la ampliación de canales sigue sin costo adicional. Si quieres Amazon Prime, puedes migrar al plan DGO Full con Amazon Prime: a todos los beneficios de DGO Full se le añade la membresía de Amazon Prime.”")}</td>
+                </tr>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Informar costo y plazo</td>
+                  <td>Di el monto (IGV incluido) y el periodo completos en una sola respuesta, sin esperar a que el cliente pregunte.</td>
+                  <td>${speechBlock("“El plan DGO Full con Amazon Prime tiene un costo adicional de S/ 69, IGV incluido, sobre tu plan, por un periodo de 12 meses.”")}</td>
+                </tr>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Dejar que decida</td>
+                  <td>Pregunta sin presionar y da espacio para pensarlo.</td>
+                  <td>${speechBlock("“¿Te gustaría migrar al plan DGO Full con Amazon Prime, [Nombre], o prefieres pensarlo con calma?”")}</td>
+                </tr>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Si acepta</td>
+                  <td>Repite el plan, el monto y el periodo y pide su conformidad expresa antes de registrar. Aplica el flujo de migración de DGO Básico a DGO Full.</td>
+                  <td>${speechBlock("“Perfecto, [Nombre]. Te confirmo: migrarías al plan DGO Full con Amazon Prime, con S/ 69 adicionales a tu plan (IGV incluido) por 12 meses. ¿Estás de acuerdo?”")}</td>
+                </tr>
+                <tr>
+                  <td class="situation-label" style="white-space: normal;">Si no acepta o lo duda</td>
+                  <td>Respeta su decisión. Recuérdale que su plan sigue igual y que no pierde la ampliación.</td>
+                  <td>${speechBlock("“Sin problema, [Nombre]. Tu plan sigue igual, con la parrilla ampliada y sin costo adicional. Si cambias de opinión, aquí estamos para ayudarte.”")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="important-box">
+            <strong>IMPORTANTE:</strong> La opción con Amazon Prime es una migración al plan DGO Full con Amazon Prime y tiene costo: nunca la presentes como regalo ni como parte de la ampliación sin costo. Menciona siempre el monto (S/ 69 adicionales, IGV incluido) y el periodo (12 meses) antes de que el cliente decida. No registres la migración sin su conformidad expresa.
+          </div>
+        `
+      },
+
+      faq: {
+        kicker: "Sección 6 del protocolo",
+        title: "Preguntas frecuentes",
+        subtitle: "Respuestas sugeridas · Estilo WIN",
+        html: `
+          <div class="faq-list">
+            <div class="faq-card">
+              <h4>“¿Qué cambia en mi plan?”</h4>
+              ${speechBlock("“Tu parrilla se amplía de más de 80 a más de 110 canales, la de DGO Full, [Nombre]. El precio no cambia.”")}
+            </div>
+            <div class="faq-card">
+              <h4>“¿Por qué me llegó este mensaje?”</h4>
+              ${speechBlock("“Porque formas parte del grupo de clientes que recibirán esta actualización de canales sin costo adicional, [Nombre].”")}
+            </div>
+            <div class="faq-card">
+              <h4>“¿Tengo que hacer algún trámite?”</h4>
+              ${speechBlock("“No tienes que realizar ningún trámite, esta actualización en tu parrilla se ha realizado de forma automática.”")}
+            </div>
+          </div>
+        `
+      }
+    };
+
+    const stage = document.getElementById("infographicStage");
+    const toggleGuidesBtn = document.getElementById("toggleGuidesBtn");
+    const toggleGuidesLabel = document.getElementById("toggleGuidesLabel");
+
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalKicker = document.getElementById("modalKicker");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+
+    let currentKey = null;
+    let lastTrigger = null;
+
+    toggleGuidesBtn.addEventListener("click", () => {
+      const showing = stage.classList.toggle("show-guides");
+      toggleGuidesBtn.setAttribute("aria-pressed", String(showing));
+      toggleGuidesLabel.textContent = showing ? "Ocultar botones guía" : "Mostrar botones guía";
+    });
+
+    function openModal(key, highlight = null, trigger = null) {
+      const data = sections[key];
+      if (!data) return;
+      currentKey = key;
+      if (trigger) lastTrigger = trigger;
+
+      modalKicker.textContent = data.kicker;
+      modalTitle.textContent = data.title;
+      modalSubtitle.textContent = data.subtitle;
+      modalBody.innerHTML = typeof data.html === "function" ? data.html(highlight) : data.html;
+
+      const idx = sectionOrder.indexOf(key);
+      modalPrevBtn.disabled = idx <= 0;
+      modalNextBtn.disabled = idx >= sectionOrder.length - 1;
+      modalPrevBtn.style.opacity = modalPrevBtn.disabled ? "0.45" : "1";
+      modalNextBtn.style.opacity = modalNextBtn.disabled ? "0.45" : "1";
+
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalBody.scrollTop = 0;
+
+      if (highlight) {
+        requestAnimationFrame(() => {
+          const targetRow = modalBody.querySelector(`[data-row="${highlight}"]`);
+          if (targetRow) targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      currentKey = null;
+    }
+
+    // Event delegation for any button with data-open or data-copy
+    document.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) {
+        const key = openBtn.getAttribute("data-open");
+        const highlight = openBtn.getAttribute("data-highlight");
+        openModal(key, highlight, openBtn);
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const raw = copyBtn.getAttribute("data-copy");
+        const text = raw.replace(/^“|”$/g, "");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => markCopied(copyBtn)).catch(() => fallbackCopy(text, copyBtn));
+        } else {
+          fallbackCopy(text, copyBtn);
+        }
+      }
+    });
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        markCopied(btn);
+      } catch (err) {
+        btn.textContent = "Selecciona y copia";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function markCopied(btn) {
+      const original = "Copiar speech";
+      btn.classList.add("copied");
+      btn.textContent = "¡Copiado!";
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.textContent = original;
+      }, 1500);
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalDoneBtn.addEventListener("click", closeModal);
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    modalPrevBtn.addEventListener("click", () => {
+      const idx = sectionOrder.indexOf(currentKey);
+      if (idx > 0) openModal(sectionOrder[idx - 1]);
+    });
+
+    modalNextBtn.addEventListener("click", () => {
+      const idx = sectionOrder.indexOf(currentKey);
+      if (idx >= 0 && idx < sectionOrder.length - 1) openModal(sectionOrder[idx + 1]);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
